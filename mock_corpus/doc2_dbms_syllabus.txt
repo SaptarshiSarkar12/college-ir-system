@@ -1,0 +1,6 @@
+IIIT Dharwad - Database Management Systems Syllabus
+Course Code: CS301, Credits: 4
+Topics: relational model, SQL queries, normalization, transactions, indexing, concurrency control.
+The course covers Entity Relationship diagrams, relational algebra, query optimization, ACID properties, B-trees and hash indexing.
+Students will complete a course project building a database application.
+Evaluation: quizzes, midterm, final exam, project demonstration.

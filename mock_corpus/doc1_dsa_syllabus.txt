@@ -1,0 +1,7 @@
+IIIT Dharwad - Data Structures and Algorithms Syllabus
+Course Code: CS201, Credits: 4
+Instructor: Department of Computer Science
+Topics: arrays, linked lists, stacks, queues, trees, graphs, sorting, searching.
+The course covers algorithm analysis, time complexity, recursion, hashing, binary search trees, AVL trees, graph traversal with BFS and DFS.
+Evaluation: midterm exam, final exam, programming assignments, lab work.
+Prerequisites: programming in Python, discrete mathematics.

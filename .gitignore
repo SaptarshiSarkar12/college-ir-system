@@ -1,0 +1,5 @@
+crawled_corpus/
+*.pkl
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,6 @@
+IIIT Dharwad - Machine Learning Syllabus
+Course Code: CS401, Credits: 4
+Topics: supervised learning, regression, classification, neural networks, clustering, decision trees.
+The course covers gradient descent, overfitting, regularization, support vector machines, random forests, and deep learning fundamentals.
+Students implement algorithms in Python using numpy. Final project on real world datasets.
+Evaluation: assignments, midterm exam, final project, viva.

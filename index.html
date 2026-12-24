@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIIT Dharwad Campus Search</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f4f6fb;margin:0;color:#1a2332}
+header{background:#1a2a6c;color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:1.8rem}
+header p{margin:6px 0 0;opacity:.85}
+main{max-width:720px;margin:24px auto;padding:0 16px}
+.searchbox{display:flex;gap:8px}
+input{flex:1;padding:12px;border:1px solid #c6cede;border-radius:8px;font-size:1rem}
+button{padding:12px 20px;border:0;border-radius:8px;background:#1a2a6c;color:#fff;font-size:1rem;cursor:pointer}
+button:hover{background:#27368a}
+.result{background:#fff;border:1px solid #e1e6f2;border-radius:10px;padding:14px;margin:12px 0}
+.result h3{margin:0 0 2px;font-size:1.15rem}
+.result h3 a{color:#1a0dab;text-decoration:none}
+.result h3 a:hover{text-decoration:underline}
+.url-display{font-size:0.85rem;color:#006621;margin-bottom:6px;word-break:break-all}
+.score{font-size:.8rem;color:#5b6b8c}
+.snippet{margin:8px 0 0;color:#333;font-size:.92rem}
+#status{color:#5b6b8c;margin-top:10px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header><h1>IIIT Dharwad Campus Search</h1><p>Hyper-local IR engine &middot; BM25 from scratch</p></header>
+<main>
+  <div class="searchbox"><input id="q" type="text" placeholder="Search syllabi, notices... e.g. machine learning"><button onclick="doSearch()">Search</button></div>
+  <div id="status"></div>
+  <div id="results"></div>
+</main>
+
+<script>
+async function doSearch(){
+  const q=document.getElementById('q').value.trim();
+  if(!q)return;
+  const st=document.getElementById('status');st.textContent='Searching...';
+  const res=await fetch('/search?q='+encodeURIComponent(q));
+  const data=await res.json();
+  st.textContent=data.results.length+' result(s) for "'+data.query+'"';
+
+  const box=document.getElementById('results');box.innerHTML='';
+  data.results.forEach(r=>{
+    const d=document.createElement('div');d.className='result';
+
+    // Make the title clickable if a URL exists, else just display doc_id
+    const titleHtml = r.url ? `<a href="${r.url}" target="_blank">${r.doc_id}</a>` : r.doc_id;
+    // Add the green URL display below the title
+    const urlHtml = r.url ? `<div class="url-display">${r.url}</div>` : '';
+
+    d.innerHTML=`<h3>${titleHtml}</h3>${urlHtml}<div class="score">BM25 score: ${r.score.toFixed(4)}</div><p class="snippet">${r.snippet}...</p>`;
+    box.appendChild(d);
+  });
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+</script>
+</body>
+</html>
